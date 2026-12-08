@@ -1,4 +1,3 @@
-import { Auth0Provider } from '@auth0/auth0-react'
 import type { LinksFunction, LoaderFunctionArgs } from 'react-router'
 import {
   data,
@@ -9,6 +8,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLoaderData,
+  useNavigate,
 } from 'react-router'
 import { AuthenticityTokenProvider } from 'remix-utils/csrf/react'
 import { getLocale, i18nextMiddleware } from '@/modules/i18n/i18n.server'
@@ -33,7 +33,7 @@ import { metaObject } from '@/utils/helpers/meta.helper'
 import { combineHeaders, getDomainUrl } from '@/utils/helpers/misc.helper'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fab } from '@fortawesome/free-brands-svg-icons'
-import { Toaster } from 'tessera-ui/components'
+import { AuthProvider, Toaster } from 'tessera-ui'
 
 library.add(fab)
 
@@ -79,6 +79,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   const audience = process.env.AUTH0_AUDIENCE
   const organizationID = process.env.AUTH0_ORGANIZATION_ID
   const hostUrl = process.env.HOST_URL
+  const identiesApiUrl = process.env.IDENTIES_API_URL
 
   return data(
     {
@@ -90,6 +91,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       domain,
       audience,
       organizationID,
+      identiesApiUrl,
       requestInfo: {
         hints: getHints(request),
         origin: getDomainUrl(request),
@@ -142,36 +144,42 @@ function Document({
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
-        <Toaster position="top-right" theme={theme} />
+        <Toaster position="top-right" theme={theme} richColors />
       </body>
     </html>
   )
 }
 
 export default function AppWithProviders() {
-  const { csrfToken, clientID, domain, audience, hostUrl, organizationID, locale } =
+  const { csrfToken, clientID, domain, audience, hostUrl, organizationID, locale, identiesApiUrl } =
     useLoaderData<typeof loader>()
 
   const nonce = useNonce()
   const theme = useTheme()
+  const navigate = useNavigate()
 
   return (
     <Document nonce={nonce} theme={theme} lang={locale ?? 'en'}>
       <ProgressBar />
       <AuthenticityTokenProvider token={csrfToken}>
-        <Auth0Provider
-          domain={domain ?? ''}
-          clientId={clientID ?? ''}
-          authorizationParams={{
-            redirect_uri: hostUrl || 'http://localhost:3000',
-            organization: organizationID,
-            audience: audience,
-          }}>
+        <AuthProvider
+          auth0={{
+            domain: domain ?? '',
+            clientId: clientID ?? '',
+            audience: audience ?? '',
+            organizationID: organizationID ?? '',
+            redirectUri: hostUrl || 'http://localhost:3000',
+          }}
+          identiesApiUrl={identiesApiUrl ?? ''}
+          onUnauthenticated={() => {
+            navigate('/')
+          }}
+          requireAuth={false}>
           {/* To check if the route is a public gazette share page */}
           <ReactQueryProvider>
             <Outlet />
           </ReactQueryProvider>
-        </Auth0Provider>
+        </AuthProvider>
       </AuthenticityTokenProvider>
     </Document>
   )
