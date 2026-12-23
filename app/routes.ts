@@ -75,6 +75,8 @@ export default [
 
     route('/analytics', 'routes/main/analytics/index.tsx'),
 
+    route('/usage-limits', 'routes/main/usage-limits/index.tsx'),
+
     route('/model-catalog-changes', 'routes/main/model-catalog-changes/index.tsx'),
   ]),
 
