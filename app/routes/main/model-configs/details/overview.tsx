@@ -18,6 +18,7 @@ import {
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { JsonEditor } from '@/components/misc/JSONEditor'
 import { TestConfigDialog } from '@/components/model-config/test-config-dialog'
+import { ModelConfigUsageLimits } from '@/components/usage-limits/model-config-usage-limits'
 
 export async function loader({ params }: { params: { modelConfigID: string } }) {
   const apiUrl = process.env.API_URL
@@ -226,6 +227,14 @@ export default function ModelConfiglOverview() {
           </Activity>
         </DetailContent>
       </Activity>
+
+      {data && (
+        <ModelConfigUsageLimits
+          config={config}
+          modelConfigId={data.id}
+          modelConfigName={data.name}
+        />
+      )}
 
       <TestConfigDialog
         open={isTestOpen}

@@ -6,6 +6,7 @@ import {
   ChartBar,
   CloudCog,
   Database,
+  Gauge,
   History,
   KeyRound,
   MessageCircle,
@@ -47,6 +48,11 @@ export default function PrivateLayout() {
       title: 'Analytics',
       path: `/analytics`,
       icon: ChartBar,
+    },
+    {
+      title: 'Usage Limits',
+      path: `/usage-limits`,
+      icon: Gauge,
     },
     {
       title: 'System Prompts',
