@@ -71,7 +71,7 @@
         "recharts": "^3.11.3",
         "remark-gfm": "^4.0.1",
         "remix-i18next": "^8.0.0",
-        "remix-utils": "^10.0.1",
+        "remix-utils": "^11.0.0",
         "shiki": "^4.8.2",
         "sonner": "^2.0.8",
         "tailwind-merge": "^3.7.2",
@@ -1941,7 +1941,7 @@
 
     "remix-i18next": ["remix-i18next@8.0.1", "", { "peerDependencies": { "i18next": "^24.0.0 || ^25.0.0 || ^26.0.0 || ^27.0.0", "react-router": "^8.0.0" } }, "sha512-dkXPXcWUEluC/egtYKV3XcrAaYSRd9GkC9anCwR2W3yPU6Ddpn+CjFHhzwrt2dKjdctufBj5fugu/0yhTg1o7Q=="],
 
-    "remix-utils": ["remix-utils@10.0.1", "", { "peerDependencies": { "@edgefirst-dev/batcher": "^1.0.0", "@edgefirst-dev/jwt": "^1.2.0", "@edgefirst-dev/server-timing": "^0.0.1", "@oslojs/crypto": "^1.0.1", "@oslojs/encoding": "^1.1.0", "@standard-schema/spec": "^1.0.0", "intl-parse-accept-language": "^1.0.0", "is-ip": "^5.0.1", "react": ">=19.2.7", "react-router": "^8.0.0" }, "optionalPeers": ["@edgefirst-dev/batcher", "@edgefirst-dev/jwt", "@edgefirst-dev/server-timing", "@oslojs/crypto", "@oslojs/encoding", "@standard-schema/spec", "intl-parse-accept-language", "is-ip", "react", "react-router"] }, "sha512-9W1j8oJzIEm55PVpN7dZsEnDD1bQ+0nSuUMIk2WoOWZA6XhIHNOTuUH+8MdICYAwaanZse8Z3lKozWNn/u4niA=="],
+    "remix-utils": ["remix-utils@11.0.0", "", { "peerDependencies": { "@edgefirst-dev/batcher": "^1.0.0", "@sdxc/crypto": "2026.12.15", "@sdxc/ip": "2026.12.15", "@sdxc/jwt": "2026.12.15", "@sdxc/result": "2026.10.13", "@sdxc/server-timing": "2026.10.13", "@standard-schema/spec": "^1.0.0", "intl-parse-accept-language": "^1.0.0", "react": ">=19.2.7", "react-router": "^8.0.0" }, "optionalPeers": ["@edgefirst-dev/batcher", "@sdxc/crypto", "@sdxc/ip", "@sdxc/jwt", "@sdxc/result", "@sdxc/server-timing", "@standard-schema/spec", "intl-parse-accept-language", "react", "react-router"] }, "sha512-EqNjfAn4TIqIaeUmOFo6wwi77N0x5LH2AQNbjNYyDJhbXUwwsz6AdiaKWUGl8iCaUJme2Q26Nsw6h+P9jrb1cg=="],
 
     "remove-accents": ["remove-accents@0.5.0", "", {}, "sha512-8g3/Otx1eJaVD12e31UbJj1YzdtVvzH85HV7t+9MJYk/u3XmkOUJ5Ys9wQrf9PCPK8+xn4ymzqYCiZl6QWKn+A=="],
 

@@ -83,7 +83,7 @@
     "recharts": "^3.11.3",
     "remark-gfm": "^4.0.1",
     "remix-i18next": "^8.0.0",
-    "remix-utils": "^10.0.1",
+    "remix-utils": "^11.0.0",
     "shiki": "^4.8.2",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.2",
